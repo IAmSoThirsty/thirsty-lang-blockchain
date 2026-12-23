@@ -1,0 +1,16 @@
+module fixture_ledger: governed
+import "thirst::json" as json
+
+glass decide(req) {
+    thirsty (req.op == "publish" and req.publish) { return "publish" }
+    thirsty (req.op == "verify" and req.verify) { return "verify" }
+    thirsty (req.op != "transfer") { return "deny" }
+    thirsty (req.owner == req.recipient or req.units < 1 or req.units > 10000) { return "deny" }
+    thirsty (req.nonce != req.next_nonce or req.units > req.balance or req.units > req.contract_limit) {
+        return "deny"
+    }
+    return "transfer"
+}
+drink mut wire: String
+sip wire
+pour json.stringify(decide(json.parse(wire)))

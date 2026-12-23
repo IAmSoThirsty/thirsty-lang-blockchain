@@ -1,0 +1,413 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-BLOCKCHAIN-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-blockchain",
+    "owner": "Thirsty",
+    "title": "Fixed-authority block validation",
+    "contract": "Two independent validators verify every signed block and agree.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "1c017f5e456e90a998df0a3ad6f5a1cf029e09e3",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CHAIN.CONVERGENCE",
+        "expected": "Independent fixture replay returns exact final state.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.CHAIN.LINKS",
+        "expected": "Linked revision and Merkle mismatches are rejected.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-BLOCKCHAIN-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-blockchain",
+    "owner": "Thirsty",
+    "title": "Established signature verification",
+    "contract": "Maintained Ed25519 signs throwaway fixture transactions and blocks; validators check signatures.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "1c017f5e456e90a998df0a3ad6f5a1cf029e09e3",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CHAIN.SIGNATURE",
+        "expected": "Corrupted signature refuses.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-BLOCKCHAIN-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-blockchain",
+    "owner": "Thirsty",
+    "title": "Merkle validation",
+    "contract": "SHA-256 layer and canonical serialization bind document ordering.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "1c017f5e456e90a998df0a3ad6f5a1cf029e09e3",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CHAIN.MERKLE",
+        "expected": "Changed leaf order or count produces a different root on tested fixtures.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-BLOCKCHAIN-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-blockchain",
+    "owner": "Thirsty",
+    "title": "Native transfer contract",
+    "contract": "Fixed native transfer cap, nonce and balance rules guard all applied transfers.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "1c017f5e456e90a998df0a3ad6f5a1cf029e09e3",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CHAIN.ATOMIC",
+        "expected": "A refused transaction leaves the entire candidate block unapplied; replay refuses.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.CHAIN.GRANTS",
+        "expected": "No grant means no publication or replay response.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/tag-linux.txt",
+      "evidence/installed-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-BLOCKCHAIN-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-blockchain",
+    "owner": "Thirsty",
+    "title": "General smart contracts",
+    "contract": "Only the fixed bounded local transfer rule is executable.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "1c017f5e456e90a998df0a3ad6f5a1cf029e09e3",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CHAIN.OPEN",
+        "expected": "Separate verified implementation is required for this claim.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-BLOCKCHAIN-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-blockchain",
+    "owner": "Thirsty",
+    "title": "Production wallet and key storage",
+    "contract": "No permanent key storage, wallet custody, currencies or production integrations.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "1c017f5e456e90a998df0a3ad6f5a1cf029e09e3",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CHAIN.OPEN",
+        "expected": "Separate verified implementation is required for this claim.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-BLOCKCHAIN-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-blockchain",
+    "owner": "Thirsty",
+    "title": "Transaction pool",
+    "contract": "Transient local transaction lists are supported; background mempool handling is not implemented.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "1c017f5e456e90a998df0a3ad6f5a1cf029e09e3",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CHAIN.OPEN",
+        "expected": "Separate verified implementation is required for this claim.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-BLOCKCHAIN-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-blockchain",
+    "owner": "Thirsty",
+    "title": "P2P network",
+    "contract": "Independent local validators exchange fixture bundles through stdout/stdin only.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "1c017f5e456e90a998df0a3ad6f5a1cf029e09e3",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CHAIN.OPEN",
+        "expected": "Separate verified implementation is required for this claim.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-BLOCKCHAIN-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-blockchain",
+    "owner": "Thirsty",
+    "title": "PoW/PoS mining and consensus",
+    "contract": "Not implemented or claimed; the leader is trusted by fixture configuration.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "1c017f5e456e90a998df0a3ad6f5a1cf029e09e3",
+        "locator": "README.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CHAIN.OPEN",
+        "expected": "Separate verified implementation is required for this claim.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "missing-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

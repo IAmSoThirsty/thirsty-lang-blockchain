@@ -1,0 +1,26 @@
+Profile: linux-clean-install
+Host: Linux x86_64 / Python 3.12.16
+Source tag revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+Published wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Frozen corpus SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+PASS PROD.CHAIN.CONVERGENCE
+PASS PROD.CHAIN.LINKS
+PASS PROD.CHAIN.SIGNATURE
+PASS PROD.CHAIN.ATOMIC
+PASS PROD.CHAIN.GRANTS
+PASS PROD.CHAIN.MERKLE
+6/6 checks passed.
+
+Verified packaged CLI and pip check.
+Candidate wheel SHA-256: 94a91f970c9a6f89c0de6cee0e9daf4232cbe467db5218baf8a64daecae00c12
+
+Reviewed implementation file hashes:
+49c84c7944b599a45a39827e9b1fa55aeff05f6c84424bf8ae4cba97a20f18fc  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_chain/__init__.py
+06051a1c722f544015ee46941674d4936ad230c1aa673f71e9ac27435f3eff80  src/tl_chain/cli.py
+a1558c2cf8abee50488170bca5d462a250fba1c9fd3c64875c091751ebb7d92c  src/tl_chain/ledger.thirsty
+75289dd1e96cadbfb746d94b3bd09c3b5bc488c3d0c458d238014bc7e1a42e70  src/tl_chain/runner.tarl
+c8c150a537dcc1ba48fbe75036e499b6e1435959904dcf1137cbb7e3465e037d  tests/verify.py
+
+Scope: offline fixed-authority educational fixtures on Linux; no funds or network.
